@@ -1,0 +1,87 @@
+This setup verified on Ubuntu 16.04.
+
+I needed to first do an aptitude update:
+
+```
+$ sudo apt update
+```
+
+## rbenv
+
+The first step is to install `rbenv`, a Ruby version manager. First, clone the GH repo:
+
+```
+$ git clone https://github.com/rbenv/rbenv.git ~/.rbenv
+```
+
+Then add `~/.rbenv/bin` to your PATH so that you can use the command line utility:
+
+```
+$ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
+$ echo 'eval "$(rbenv init -)"' >> ~/.bashrc
+```
+
+Then having added rbenv, source it:
+
+```
+$ source ~/.bashrc
+```
+
+All being well, `type rbenv | head -n 1` should return `rbenv is a function`.
+
+Then install `ruby-build` as an rbenv plugin using git:
+
+```
+$ git clone https://github.com/rbenv/ruby-build.git ~/.rbenv/plugins/ruby-build
+```
+
+## Dependency installation
+
+Then pull the GH repo using HTTPS, and change into the project directory:
+
+```
+$ git clone https://github.com/umts/realtime-announcements.git ~/realtime-announcements
+$ cd ~/realtime-announcements
+```
+
+You'll first need the Ruby development headers, gcc, make, and other Ruby-related dependencies:
+
+```
+$ sudo apt install ruby-all-dev gcc make libssl-dev libreadline-dev zlib1g-dev libsndfile-dev portaudio19-dev
+```
+
+Then install the Ruby version which is listed in the repository's `.ruby-version` file:
+
+```
+$ cat .ruby-version | xargs rbenv install
+```
+
+This will take some time.
+
+Then tell rbenv that you want to use that version locally (in this project):
+
+```
+$ cat .ruby-version | xargs rbenv local
+```
+
+Next, you'll need the ruby executable `bundler` in order to install the Ruby dependencies.
+
+```
+$ gem install bundler
+```
+
+Then run bundler to install Ruby dependencies:
+
+```
+$ bundle
+```
+
+## Testing
+
+Test using:
+
+```
+$ bundle exec rake announcer:announce_all
+```
+
+This will announce all departures, regardless of how far in advance.
