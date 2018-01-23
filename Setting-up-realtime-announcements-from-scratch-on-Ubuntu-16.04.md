@@ -78,10 +78,28 @@ $ bundle
 
 ## Testing
 
-Test using:
+First setup your list of stop IDs by creating a `stop_ids.txt` file similar to the `stop_ids.txt.example` file that comes with the repository.
+
+Then test using:
 
 ```
 $ bundle exec rake announcer:announce_all
 ```
 
 This will announce all departures, regardless of how far in advance.
+
+## Deployment
+
+Once the system is in place, set it to run every minute with:
+
+```
+$ bundle exec whenever -w
+```
+
+run in the project directory.
+
+You can suspend running with:
+
+```
+$ bundle exec whenever -c
+```
