@@ -79,7 +79,7 @@ $ bundle
 ## Customization
 
 1. Create a `stop_ids.txt` file similar to the `stop_ids.txt.example` file that comes with the repository. This should list the Avail/Hastus IDs of the stops you wish to monitor.
-2. Create a 'audio_command.txt' file with the single line `aplay`:
+2. Create a `audio_command.txt` file with the single line `aplay`:
     ```
     $ echo "aplay" >> audio_command.txt
     ```
