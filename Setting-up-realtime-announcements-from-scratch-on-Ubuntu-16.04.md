@@ -53,7 +53,7 @@ $ cd ~/realtime-announcements
 You'll first need the Ruby development headers, gcc, make, and other Ruby-related dependencies:
 
 ```
-$ sudo apt install ruby-all-dev libssl-dev libreadline-dev zlib1g-dev libsndfile1-dev portaudio19-dev
+$ sudo apt install ruby-all-dev libssl-dev libreadline-dev zlib1g-dev libsndfile1-dev portaudio19-dev gnustep-gui-runtime
 ```
 
 Then install the Ruby version which is listed in the repository's `.ruby-version` file:
