@@ -6,6 +6,12 @@ I needed to first do an aptitude update:
 $ sudo apt update
 ```
 
+You'll also need git throughout:
+
+```
+$ sudo apt install git
+```
+
 ## rbenv
 
 The first step is to install `rbenv`, a Ruby version manager. First, clone the GH repo:
