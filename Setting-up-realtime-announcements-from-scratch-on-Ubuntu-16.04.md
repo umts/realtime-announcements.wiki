@@ -6,10 +6,10 @@ I needed to first do an aptitude update:
 $ sudo apt update
 ```
 
-You'll also need git throughout:
+First, some package dependencies:
 
 ```
-$ sudo apt install git
+$ sudo apt install git ruby-all-dev libssl-dev libreadline-dev zlib1g-dev gnustep-gui-runtime espeak
 ```
 
 ## rbenv
@@ -50,12 +50,6 @@ $ git clone https://github.com/umts/realtime-announcements.git ~/realtime-announ
 $ cd ~/realtime-announcements
 ```
 
-You'll first need the Ruby development headers, gcc, make, and other Ruby-related dependencies:
-
-```
-$ sudo apt install ruby-all-dev libssl-dev libreadline-dev zlib1g-dev libsndfile1-dev portaudio19-dev gnustep-gui-runtime
-```
-
 Then install the Ruby version which is listed in the repository's `.ruby-version` file:
 
 ```
@@ -82,11 +76,15 @@ Then run bundler to install Ruby dependencies:
 $ bundle
 ```
 
+## Customization
+
+1. Create a `stop_ids.txt` file similar to the `stop_ids.txt.example` file that comes with the repository. This should list the Avail/Hastus IDs of the stops you wish to monitor.
+2. Create a 'audio_command.txt' file with the single line `aplay`.
+3. Create a `speech_command.txt` file with the single line `espeak`.
+
 ## Testing
 
-First setup your list of stop IDs by creating a `stop_ids.txt` file similar to the `stop_ids.txt.example` file that comes with the repository.
-
-Then test using:
+Test using:
 
 ```
 $ bundle exec rake announcer:announce_all
