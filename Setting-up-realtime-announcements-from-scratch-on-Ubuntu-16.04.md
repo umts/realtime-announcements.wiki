@@ -113,3 +113,5 @@ You can suspend running with:
 ```
 $ bundle exec whenever -c
 ```
+
+This will also prevent future updates to the code from taking effect.
