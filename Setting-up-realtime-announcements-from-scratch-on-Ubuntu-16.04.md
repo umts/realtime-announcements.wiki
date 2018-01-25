@@ -50,6 +50,8 @@ $ git clone https://github.com/umts/realtime-announcements.git ~/realtime-announ
 $ cd ~/realtime-announcements
 ```
 
+You must pull using HTTPS in order for the cron-based auto-updating to work.
+
 Then install the Ruby version which is listed in the repository's `.ruby-version` file:
 
 ```
