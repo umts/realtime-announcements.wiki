@@ -93,6 +93,7 @@ $ bundle
     ```
     $ echo "espeak" >> speech_command.txt
     ```
+4. Place the shared `github_token.txt` file in the project directory.
 
 ## Testing
 
